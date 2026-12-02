@@ -3,7 +3,7 @@ from random import Random
 
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
-from torchvision.transforms import ToTensor
+from torchvision.transforms import Compose, RandomHorizontalFlip, ToTensor
 
 TRAIN_DIR = Path(r"C:\Coding\ML\Facial Emotion Recognition\data\train")
 CLASS_NAMES = ("angry", "disgust", "fear", "happy", "neutral", "sad", "surprise")
@@ -34,9 +34,12 @@ print(f"Validation: {len(val_samples):,}")
 
 
 class FaceDataset(Dataset):
-    def __init__(self, samples):
+    def __init__(self, samples, augment=False):
         self.samples = samples
-        self.to_tensor = ToTensor()
+        steps = [ToTensor()]
+        if augment:
+            steps.insert(0, RandomHorizontalFlip(p=0.5))
+        self.transform = Compose(steps)
 
     def __len__(self):
         return len(self.samples)
@@ -45,7 +48,7 @@ class FaceDataset(Dataset):
         image_path, label = self.samples[index]
 
         with Image.open(image_path) as image:
-            pixels = self.to_tensor(image.convert("L"))
+            pixels = self.transform(image.convert("L"))
 
         return pixels, label
 
@@ -53,7 +56,7 @@ class FaceDataset(Dataset):
 BATCH_SIZE = 64
 
 train_loader = DataLoader(
-    FaceDataset(train_samples), batch_size=BATCH_SIZE, shuffle=True
+    FaceDataset(train_samples, augment=True), batch_size=BATCH_SIZE, shuffle=True
 )
 val_loader = DataLoader(
     FaceDataset(val_samples), batch_size=BATCH_SIZE, shuffle=False

@@ -68,7 +68,7 @@ def plot_distribution(counts, title, filename):
 def plot_learning_curves(metrics):
     best = metrics.loc[metrics["val_macro_f1"].idxmax()]
     fig, axes = plt.subplots(3, 1, figsize=(9, 8), sharex=True, layout="constrained")
-    fig.suptitle("Learning curves for the 500-epoch run", fontsize=16)
+    fig.suptitle(f"Learning curves for the {int(metrics['epoch'].max())}-epoch run", fontsize=16)
     for ax, metric in zip(axes[:2], ("loss", "accuracy")):
         ax.plot(metrics["epoch"], metrics[f"train_{metric}"], color=BLUE, label="Training")
         ax.plot(metrics["epoch"], metrics[f"val_{metric}"], color=ORANGE, label="Validation")
