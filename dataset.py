@@ -3,7 +3,7 @@ from random import Random
 
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
-from torchvision.transforms import Compose, RandomHorizontalFlip, ToTensor
+from torchvision.transforms import Compose, RandomHorizontalFlip, RandomRotation, ToTensor
 
 TRAIN_DIR = Path(r"C:\Coding\ML\Facial Emotion Recognition\data\train")
 CLASS_NAMES = ("angry", "disgust", "fear", "happy", "neutral", "sad", "surprise")
@@ -38,7 +38,7 @@ class FaceDataset(Dataset):
         self.samples = samples
         steps = [ToTensor()]
         if augment:
-            steps.insert(0, RandomHorizontalFlip(p=0.5))
+            steps = [RandomHorizontalFlip(p=0.5), RandomRotation(degrees=10)] + steps
         self.transform = Compose(steps)
 
     def __len__(self):

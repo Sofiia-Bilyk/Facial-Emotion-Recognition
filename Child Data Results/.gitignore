@@ -1,0 +1,11 @@
+# Detailed child records must remain local.
+Model*/local_details/
+*.pt
+*.pth
+__pycache__/
+# Never include dataset images here. Generated report PNGs are intentional.
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.webp

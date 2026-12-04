@@ -8,7 +8,7 @@ import torch
 from torch import nn
 from torch.optim import Adam
 
-from dataset import CLASS_NAMES, train_loader, train_samples, val_loader
+from dataset import CLASS_NAMES, train_loader, val_loader
 from model import build_model
 
 
@@ -16,14 +16,7 @@ if __name__ == "__main__":
     torch.manual_seed(42)
     model = build_model()
 
-    class_counts = torch.bincount(
-        torch.tensor([label for _, label in train_samples]),
-        minlength=len(CLASS_NAMES),
-    ).float()
-    class_weights = (class_counts.sum() / class_counts).sqrt()
-    class_weights /= class_weights.mean()
-
-    train_loss_fn = nn.CrossEntropyLoss(weight=class_weights)
+    train_loss_fn = nn.CrossEntropyLoss()
     val_loss_fn = nn.CrossEntropyLoss()
     optimizer = Adam(model.parameters(), lr=0.001)
 
@@ -48,12 +41,6 @@ if __name__ == "__main__":
             attempt += 1
             run_dir = logs_dir / f"{run_name}_{attempt:02d}"
 
-    with (run_dir / "class_weights.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
-        writer.writerow(["expression", "training_count", "weight"])
-        for label, expression in enumerate(CLASS_NAMES):
-            writer.writerow([expression, int(class_counts[label]), class_weights[label].item()])
-
     metrics_path = run_dir / "epoch_metrics.csv"
     with metrics_path.open("w", newline="", encoding="utf-8") as metrics_file:
         csv.writer(metrics_file).writerow([
@@ -70,7 +57,6 @@ if __name__ == "__main__":
         model.train()
 
         total_loss = 0.0
-        total_weight = 0.0
         total_images = 0
         train_correct = 0
         old_batch_size = 0
@@ -83,16 +69,14 @@ if __name__ == "__main__":
             optimizer.step()
 
             batch_size = labels.size(0)
-            batch_weight = class_weights[labels].sum().item()
-            total_loss += loss.item() * batch_weight
-            total_weight += batch_weight
+            total_loss += loss.item() * batch_size
             total_images += batch_size
             train_correct += (logits.detach().argmax(dim=1) == labels).sum().item()
             if total_images > old_batch_size+1000:
                 old_batch_size = total_images
-                print(f"Weighted training loss on {total_images:,} images: {total_loss / total_weight:.4f}")
+                print(f"Training loss on {total_images:,} images: {total_loss / total_images:.4f}")
 
-        print(f"Weighted training loss: {total_loss / total_weight:.4f}")
+        print(f"Training loss: {total_loss / total_images:.4f}")
 
         model.eval()
         val_loss_sum = 0.0
@@ -160,7 +144,6 @@ if __name__ == "__main__":
                     "epoch": epoch,
                     "macro_f1": macro_f1,
                     "class_names": CLASS_NAMES,
-                    "class_weights": class_weights,
                 },
                 checkpoint_path,
             )
@@ -169,7 +152,7 @@ if __name__ == "__main__":
 
         with metrics_path.open("a", newline="", encoding="utf-8") as metrics_file:
             csv.writer(metrics_file).writerow([
-                epoch, total_loss / total_weight, train_correct / total_images,
+                epoch, total_loss / total_images, train_correct / total_images,
                 val_loss_sum / val_total, val_correct / val_total, macro_f1,
                 round(perf_counter() - epoch_started, 3), saved_best,
             ])
