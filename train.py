@@ -9,7 +9,7 @@ from torch import nn
 from torch.optim import Adam
 
 from dataset import CLASS_NAMES, train_loader, val_loader
-from model import build_model
+from model import DEFAULT_ARCHITECTURE, build_model
 
 
 if __name__ == "__main__":
@@ -141,6 +141,7 @@ if __name__ == "__main__":
             torch.save(
                 {
                     "model_state_dict": model.state_dict(),
+                    "architecture": DEFAULT_ARCHITECTURE,
                     "epoch": epoch,
                     "macro_f1": macro_f1,
                     "class_names": CLASS_NAMES,

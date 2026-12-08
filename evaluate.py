@@ -6,7 +6,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from dataset import BATCH_SIZE, FaceDataset
-from model import build_model
+from model import model_from_checkpoint
 
 
 def load_best_model(checkpoint_path=None):
@@ -14,8 +14,7 @@ def load_best_model(checkpoint_path=None):
         checkpoint_path = Path(__file__).resolve().with_name("best_model.pt")
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
 
-    model = build_model()
-    model.load_state_dict(checkpoint["model_state_dict"])
+    model = model_from_checkpoint(checkpoint)
     model.eval()
 
     return model, checkpoint["class_names"]

@@ -13,7 +13,7 @@ PROJECT_DIR = OUTPUT_DIR.parent
 sys.path.insert(0, str(PROJECT_DIR))
 
 from dataset import CLASS_NAMES, val_loader
-from model import build_model
+from model import model_from_checkpoint
 
 
 def recover_metrics():
@@ -26,8 +26,7 @@ def recover_metrics():
         if tuple(checkpoint["class_names"]) != CLASS_NAMES:
             raise ValueError(f"Unexpected class order in {path.name}")
 
-        model = build_model()
-        model.load_state_dict(checkpoint["model_state_dict"])
+        model = model_from_checkpoint(checkpoint)
         model.eval()
         confusion = torch.zeros((len(CLASS_NAMES), len(CLASS_NAMES)), dtype=torch.int64)
         with torch.inference_mode():

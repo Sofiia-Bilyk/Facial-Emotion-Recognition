@@ -4,7 +4,7 @@ import torch
 from PIL import Image
 from torchvision.transforms import ToTensor
 
-from model import build_model
+from model import model_from_checkpoint
 
 
 CHECKPOINT_PATH = Path(__file__).resolve().parents[1] / "best_model.pt"
@@ -13,8 +13,7 @@ CHECKPOINT_PATH = Path(__file__).resolve().parents[1] / "best_model.pt"
 def load_model():
     checkpoint = torch.load(CHECKPOINT_PATH, map_location="cpu", weights_only=True)
 
-    model = build_model()
-    model.load_state_dict(checkpoint["model_state_dict"])
+    model = model_from_checkpoint(checkpoint)
     model.eval()
 
     return model, checkpoint["class_names"]

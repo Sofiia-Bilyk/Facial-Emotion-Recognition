@@ -22,7 +22,7 @@ from torchvision.transforms import ToTensor
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from model import build_model
+from model import model_from_checkpoint
 
 CLASSES = ("angry", "disgust", "fear", "happy", "neutral", "sad", "surprise")
 FIELDS = {"gender": "participant-1-gender", "race": "participant-1-race",
@@ -197,8 +197,7 @@ def main():
     classes = tuple(checkpoint["class_names"])
     if set(classes) != set(CLASSES) or len(classes) != 7:
         raise ValueError("Checkpoint must contain all seven expression names")
-    model = build_model()
-    model.load_state_dict(checkpoint["model_state_dict"])
+    model = model_from_checkpoint(checkpoint)
     model.eval()
     output = ROOT / args.model
     output.mkdir(exist_ok=True)

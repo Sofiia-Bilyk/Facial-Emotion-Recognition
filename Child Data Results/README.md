@@ -10,7 +10,7 @@ From the project root, run:
 py "Child Data Results/compare_models.py" --model Model1 --checkpoint "best_models/best_model_200epoch_11302026.pt"
 ```
 
-Choose Model1 through Model5 and the checkpoint you want to test. Reusing a model slot replaces its report and detailed predictions. The script does not train models or change the main best_model.pt. Current checkpoints must use the architecture in model.py; different architectures require a corresponding loader.
+Choose Model1 through Model5 and the checkpoint you want to test. Reusing a model slot replaces its report and detailed predictions. The script does not train models or change the main best_model.pt. Both the original global-average-pooling CNN and the larger Flatten → Linear(4608, 128) classifier are supported automatically. Other architectures require a corresponding loader.
 
 Optional `--data-dir` and `--metadata-dir` arguments override the external paths. Keep input images and metadata identical for all five evaluations. The comparison report flags differing input fingerprints.
 
