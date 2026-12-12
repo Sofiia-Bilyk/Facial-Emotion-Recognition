@@ -6,6 +6,18 @@ const expressionLabel = document.querySelector("#expression");
 const bunnyArt = document.querySelector("#bunny-art");
 const predictionPanel = document.querySelector("#prediction-panel");
 const processingTime = document.querySelector("#processing-time");
+const intervalSlider = document.querySelector("#evaluation-interval");
+const intervalValue = document.querySelector("#evaluation-interval-value");
+
+function updateIntervalLabel() {
+  const seconds = Number(intervalSlider.value);
+  const label = `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
+  intervalValue.textContent = label;
+  intervalSlider.setAttribute("aria-valuetext", label);
+}
+
+intervalSlider.addEventListener("input", updateIntervalLabel);
+updateIntervalLabel();
 
 const bunnyByExpression = {
   angry:    { file: "anger.png",     background: "#fdf1d7" },
@@ -94,10 +106,31 @@ async function showPrediction({ expression, startedAt }, signal) {
 }
 
 let predictionController;
-const snapshotPauseMs = 250;
+// Schedule from capture start; a changed slider immediately reschedules the wait.
+function waitForNextPrediction(startedAt, signal) {
+  return new Promise((resolve) => {
+    let timer;
+    function finish() {
+      clearTimeout(timer);
+      intervalSlider.removeEventListener("input", schedule);
+      signal.removeEventListener("abort", finish);
+      resolve();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      const remaining = Number(intervalSlider.value) * 1000 - (performance.now() - startedAt);
+      if (signal.aborted || remaining <= 0) finish();
+      else timer = setTimeout(finish, remaining);
+    }
+    intervalSlider.addEventListener("input", schedule);
+    signal.addEventListener("abort", finish, { once: true });
+    schedule();
+  });
+}
 
 async function runPredictions(signal) {
   while (!signal.aborted) {
+    const cycleStartedAt = performance.now();
     try {
       const prediction = await requestPrediction(signal);
       if (signal.aborted) return;
@@ -112,7 +145,7 @@ async function runPredictions(signal) {
     }
 
     if (signal.aborted) return;
-    await new Promise((resolve) => setTimeout(resolve, snapshotPauseMs));
+    await waitForNextPrediction(cycleStartedAt, signal);
   }
 }
 

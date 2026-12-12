@@ -21,3 +21,15 @@ The adults folder is a FER2013 comparison sample, not verified adult-only data. 
 Participant identifiers, filenames, and image-level predictions are saved inside each model's local_details folder, excluded from Git by the local .gitignore. Aggregate demographic reports can still describe small groups; review them before sharing publicly. No individual images appear in generated figures.
 
 Dependencies: PyTorch, torchvision, Pillow, NumPy, and Matplotlib (already used in this project).
+
+## Saved experiment checkpoints
+
+The numbered command aliases (Model1–Model5) map to the descriptive folders below. Each folder contains one local checkpoint. Model1 uses the original 200-epoch run; its best epoch and score match the original 500-epoch run. Class-weighted and larger-classifier experiments also include flips and rotations respectively.
+
+| Folder | Checkpoint | Selected epoch | Validation macro F1 |
+| --- | --- | ---: | ---: |
+| Model1 - Original | best_model_200epoch_11142026.pt | 160 | 0.5420 |
+| Model2 - Horizontal flips | best_model_200epoch_11302026.pt | 127 | 0.5812 |
+| Model3 - Larger classifier | best_model_200epoch_12072026.pt | 192 | 0.5743 |
+| Model4 - Class-weighted loss | best_model_200epoch_12012026.pt | 168 | 0.5822 |
+| Model5 - Flips and rotations | best_model_200epoch_12022026.pt | 190 | 0.6028 |

@@ -21,6 +21,13 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision.transforms import ToTensor
 
 ROOT = Path(__file__).resolve().parent
+MODEL_FOLDERS = {
+    "Model1": "Model1 - Original",
+    "Model2": "Model2 - Horizontal flips",
+    "Model3": "Model3 - Larger classifier",
+    "Model4": "Model4 - Class-weighted loss",
+    "Model5": "Model5 - Flips and rotations",
+}
 sys.path.insert(0, str(ROOT.parent))
 from model import model_from_checkpoint
 
@@ -101,13 +108,20 @@ def table(headers, rows):
                       ["| " + " | ".join(map(clean, row)) + " |" for row in rows])
 
 
+def race_label(value):
+    if value.casefold() in {"black", "black or african american", "african american", "afro american"}:
+        return "African American"
+    return value
+
+
 def demographic_report(rows, classes, output):
     sections = []
     aggregates = []
     for field in ("gender", "race", "age", "ethnicity"):
         groups = defaultdict(list)
         for row in rows:
-            groups[row[field]].append(row)
+            label = race_label(row[field]) if field == "race" else row[field]
+            groups[label].append(row)
         def order(value):
             try:
                 return (0, float(value))
@@ -156,27 +170,29 @@ def demographic_report(rows, classes, output):
 
 
 def update_comparison():
+    labels = {key: name.split(" - ", 1)[1] for key, name in MODEL_FOLDERS.items()}
     results = []
-    for folder in (ROOT / f"Model{i}" for i in range(1, 6)):
+    for folder in (ROOT / name for name in MODEL_FOLDERS.values()):
         path = folder / "summary.json"
         if path.exists():
             results.append(json.loads(path.read_text()))
     text = "# Comparison across models\n\n"
     if results:
-        fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
+        fig, ax = plt.subplots(figsize=(11, 5), layout="constrained")
         x = np.arange(len(results))
         for offset, cohort, label, color in ((-.18, "adults", "FER2013 comparison", "#2166ac"),
                                             (.18, "kids", "Children", "#b84e16")):
             bars = ax.bar(x + offset, [r[cohort]["accuracy"] for r in results], width=.36, label=label, color=color)
             ax.bar_label(bars, fmt=lambda v: f"{v:.1%}", padding=3)
-        ax.set_xticks(x, [r["model"] for r in results])
+        ax.set_xticks(x, [labels.get(r["model"], r["model"]).replace(" ", "\n", 1)
+                         for r in results])
         ax.set(ylim=(0, 1.12), ylabel="Accuracy", title="FER2013 comparison versus children")
         ax.yaxis.set_major_formatter(PercentFormatter(1))
         ax.legend()
         save(fig, ROOT, "model_comparison.png")
         text += "![Model accuracy comparison](model_comparison.png)\n\n"
         text += table(["Model", "FER2013 accuracy", "Child accuracy", "FER2013 macro F1", "Child macro F1"],
-                      [(r["model"], f'{r["adults"]["accuracy"]:.2%}', f'{r["kids"]["accuracy"]:.2%}',
+                      [(labels.get(r["model"], r["model"]), f'{r["adults"]["accuracy"]:.2%}', f'{r["kids"]["accuracy"]:.2%}',
                         f'{r["adults"]["macro_f1"]:.4f}', f'{r["kids"]["macro_f1"]:.4f}') for r in results])
         fingerprints = {r["data_fingerprint"] for r in results}
         if len(fingerprints) > 1:
@@ -187,7 +203,7 @@ def update_comparison():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=[f"Model{i}" for i in range(1, 6)], required=True)
+    parser.add_argument("--model", choices=list(MODEL_FOLDERS), required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, default=Path(r"C:\Coding\ML\DataFER\comparison_data"))
     parser.add_argument("--metadata-dir", type=Path, default=Path(r"C:\Coding\ML\DataFER\Raw Child Data"))
@@ -199,7 +215,7 @@ def main():
         raise ValueError("Checkpoint must contain all seven expression names")
     model = model_from_checkpoint(checkpoint)
     model.eval()
-    output = ROOT / args.model
+    output = ROOT / MODEL_FOLDERS[args.model]
     output.mkdir(exist_ok=True)
     private = output / "local_details"
     private.mkdir(exist_ok=True)

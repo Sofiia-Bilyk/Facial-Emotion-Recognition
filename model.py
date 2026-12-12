@@ -10,7 +10,7 @@ def conv_block(in_channels, out_channels):
     )
 
 
-DEFAULT_ARCHITECTURE = "flatten128"
+DEFAULT_ARCHITECTURE = "global_average"
 
 
 def build_model(architecture=DEFAULT_ARCHITECTURE):

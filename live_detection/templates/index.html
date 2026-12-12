@@ -3,22 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Facial Expression Recognition</title>
+  <title>Facial Emotion Recognition</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   <script defer src="{{ url_for('static', filename='camera.js') }}"></script>
 </head>
 <body>
-  <h1>Facial Expression Recognition</h1>
+  <h1>Facial Emotion Recognition</h1>
   <main class="panels">
     <section aria-labelledby="camera-heading">
       <h2 id="camera-heading">Webcam</h2>
       <video id="preview" autoplay muted playsinline></video>
-      <button id="start-camera" type="button">Start Camera</button>
-      <button id="stop-camera" type="button" disabled>Stop Camera</button>
-      <p id="camera-status" role="status">Camera is off</p>
+      <div class="camera-controls">
+        <button id="start-camera" class="camera-button camera-button--start" type="button">
+          <span class="camera-button__icon" aria-hidden="true">▶</span>
+          Start Camera
+        </button>
+        <button id="stop-camera" class="camera-button camera-button--stop" type="button" disabled>
+          <span class="camera-button__icon" aria-hidden="true">■</span>
+          Stop Camera
+        </button>
+      </div>
+      <div class="interval-control">
+        <label for="evaluation-interval">
+          Emotion reevaluation interval
+          <output id="evaluation-interval-value" for="evaluation-interval">2 seconds</output>
+        </label>
+        <input id="evaluation-interval" type="range" min="0.5" max="10" step="0.5" value="2"
+               aria-describedby="interval-help">
+        <div class="interval-limits" aria-hidden="true"><span>0.5 seconds</span><span>10 seconds</span></div>
+        <p id="interval-help">Live video; results refresh at this interval.</p>
+      </div>
+      <p id="camera-status" class="visually-hidden" role="status">Camera is off</p>
     </section>
     <section id="prediction-panel" aria-labelledby="prediction-heading">
-      <h2 id="prediction-heading">Predicted expression</h2>
+      <h2 id="prediction-heading">Emotion</h2>
       <p id="expression">Waiting for camera</p>
       <div id="bunny-art"></div>
       <p>Processing time <output id="processing-time">—</output></p>

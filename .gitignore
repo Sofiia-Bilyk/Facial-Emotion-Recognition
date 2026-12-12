@@ -1,0 +1,6 @@
+# Keep datasets and trained checkpoints local; aggregate reports remain shareable.
+/data/
+/best_models/
+*.pt
+*.pth
+__pycache__/

@@ -1,0 +1,248 @@
+{
+  "adults": {
+    "accuracy": 0.5496342737722049,
+    "macro_f1": 0.5451248198993736,
+    "images": 957,
+    "classes": [
+      {
+        "expression": "angry",
+        "precision": 0.5769230769230769,
+        "recall": 0.5113636363636364,
+        "f1": 0.5421686746987951,
+        "support": 176
+      },
+      {
+        "expression": "disgust",
+        "precision": 0.9111111111111111,
+        "recall": 0.36936936936936937,
+        "f1": 0.5256410256410257,
+        "support": 111
+      },
+      {
+        "expression": "fear",
+        "precision": 0.36633663366336633,
+        "recall": 0.3135593220338983,
+        "f1": 0.3378995433789954,
+        "support": 118
+      },
+      {
+        "expression": "happy",
+        "precision": 0.6936416184971098,
+        "recall": 0.7058823529411765,
+        "f1": 0.6997084548104956,
+        "support": 170
+      },
+      {
+        "expression": "neutral",
+        "precision": 0.48535564853556484,
+        "recall": 0.6444444444444445,
+        "f1": 0.5536992840095465,
+        "support": 180
+      },
+      {
+        "expression": "sad",
+        "precision": 0.3291139240506329,
+        "recall": 0.5098039215686274,
+        "f1": 0.4,
+        "support": 102
+      },
+      {
+        "expression": "surprise",
+        "precision": 0.8235294117647058,
+        "recall": 0.7,
+        "f1": 0.7567567567567568,
+        "support": 100
+      }
+    ]
+  },
+  "kids": {
+    "accuracy": 0.4503657262277952,
+    "macro_f1": 0.3696255124594568,
+    "images": 957,
+    "classes": [
+      {
+        "expression": "angry",
+        "precision": 0.36199095022624433,
+        "recall": 0.45454545454545453,
+        "f1": 0.40302267002518893,
+        "support": 176
+      },
+      {
+        "expression": "disgust",
+        "precision": 0.38461538461538464,
+        "recall": 0.04504504504504504,
+        "f1": 0.08064516129032258,
+        "support": 111
+      },
+      {
+        "expression": "fear",
+        "precision": 0.32142857142857145,
+        "recall": 0.07627118644067797,
+        "f1": 0.1232876712328767,
+        "support": 118
+      },
+      {
+        "expression": "happy",
+        "precision": 0.5163398692810458,
+        "recall": 0.9294117647058824,
+        "f1": 0.6638655462184874,
+        "support": 170
+      },
+      {
+        "expression": "neutral",
+        "precision": 0.5497382198952879,
+        "recall": 0.5833333333333334,
+        "f1": 0.5660377358490566,
+        "support": 180
+      },
+      {
+        "expression": "sad",
+        "precision": 0.2523364485981308,
+        "recall": 0.2647058823529412,
+        "f1": 0.2583732057416268,
+        "support": 102
+      },
+      {
+        "expression": "surprise",
+        "precision": 0.5164835164835165,
+        "recall": 0.47,
+        "f1": 0.49214659685863876,
+        "support": 100
+      }
+    ]
+  },
+  "model": "Model2",
+  "checkpoint": "best_model_200epoch_11302026.pt",
+  "checkpoint_sha256": "fd21e28f4491fcf42668967b4d5acc2d3a19a2b190fbea193a8c69af0a03673e",
+  "data_fingerprint": "6911150d329bc59bd7c6cc487efa7a79bbfa57caeb4eeedbf604797df58ff542",
+  "metadata_matched": 957,
+  "participants": 115,
+  "demographic_groups": [
+    {
+      "field": "gender",
+      "group": "Female",
+      "accuracy": 0.44189852700491,
+      "images": 611,
+      "participants": 72
+    },
+    {
+      "field": "gender",
+      "group": "Male",
+      "accuracy": 0.4653179190751445,
+      "images": 346,
+      "participants": 43
+    },
+    {
+      "field": "race",
+      "group": "African American",
+      "accuracy": 0.4541284403669725,
+      "images": 218,
+      "participants": 22
+    },
+    {
+      "field": "race",
+      "group": "Asian",
+      "accuracy": 0.4473684210526316,
+      "images": 114,
+      "participants": 14
+    },
+    {
+      "field": "race",
+      "group": "Native Hawaiian or Other Pacific Islander",
+      "accuracy": 0.5,
+      "images": 8,
+      "participants": 1
+    },
+    {
+      "field": "race",
+      "group": "South Asian",
+      "accuracy": 0.4069767441860465,
+      "images": 86,
+      "participants": 9
+    },
+    {
+      "field": "race",
+      "group": "Unknown",
+      "accuracy": 0.4934210526315789,
+      "images": 152,
+      "participants": 19
+    },
+    {
+      "field": "race",
+      "group": "White",
+      "accuracy": 0.44063324538258575,
+      "images": 379,
+      "participants": 50
+    },
+    {
+      "field": "age",
+      "group": "2",
+      "accuracy": 0.5,
+      "images": 4,
+      "participants": 1
+    },
+    {
+      "field": "age",
+      "group": "3",
+      "accuracy": 0.5277777777777778,
+      "images": 36,
+      "participants": 5
+    },
+    {
+      "field": "age",
+      "group": "4",
+      "accuracy": 0.4089068825910931,
+      "images": 247,
+      "participants": 31
+    },
+    {
+      "field": "age",
+      "group": "5",
+      "accuracy": 0.47072072072072074,
+      "images": 444,
+      "participants": 54
+    },
+    {
+      "field": "age",
+      "group": "6",
+      "accuracy": 0.43010752688172044,
+      "images": 186,
+      "participants": 21
+    },
+    {
+      "field": "age",
+      "group": "7",
+      "accuracy": 0.45454545454545453,
+      "images": 11,
+      "participants": 1
+    },
+    {
+      "field": "age",
+      "group": "8",
+      "accuracy": 0.42857142857142855,
+      "images": 7,
+      "participants": 1
+    },
+    {
+      "field": "age",
+      "group": "Unknown",
+      "accuracy": 0.5454545454545454,
+      "images": 22,
+      "participants": 2
+    },
+    {
+      "field": "ethnicity",
+      "group": "Hispanic or Latino",
+      "accuracy": 0.4934210526315789,
+      "images": 152,
+      "participants": 19
+    },
+    {
+      "field": "ethnicity",
+      "group": "Unknown",
+      "accuracy": 0.4422360248447205,
+      "images": 805,
+      "participants": 96
+    }
+  ]
+}
